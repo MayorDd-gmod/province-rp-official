@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Province RP — Официальный сайт</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0b0e14;
+            --bg-card: #131a24;
+            --bg-card-hover: #182230;
+            --accent-cyan: #00d4ff;
+            --accent-magenta: #c850c0;
+            --text-primary: #e8ecf1;
+            --text-secondary: #8a9bb0;
+            --border-color: rgba(0, 212, 255, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(11, 14, 20, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+        }
+
+        .logo {
+            font-size: 1.5rem; font-weight: 800; letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav { display: flex; gap: 8px; }
+
+        nav a {
+            padding: 8px 18px; border-radius: 8px; font-size: 0.95rem;
+            color: var(--text-secondary); transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        nav a.active::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 60%; height: 2px; background: var(--accent-cyan); border-radius: 2px;
+        }
+
+        .menu-toggle {
+            display: none; background: none; border: none; color: var(--text-primary);
+            font-size: 1.5rem; cursor: pointer;
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none; min-height: 100vh; padding-top: 80px;
+            animation: fadeIn 0.5s ease;
+        }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: calc(100vh - 80px);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 60px 24px;
+            position: relative; overflow: hidden;
+        }
+
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 30%, rgba(0, 212, 255, 0.06) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 70%, rgba(200, 80, 192, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Верхняя строка: Бейдж + Команда */
+        .hero-top-row {
+            display: flex; align-items: center; gap: 24px;
+            margin-bottom: 24px; flex-wrap: wrap; justify-content: center;
+        }
+
+        .hero-badge {
+            display: inline-block; padding: 8px 24px; border-radius: 50px;
+            border: 1px solid var(--accent-cyan); color: var(--accent-cyan);
+            font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: pulse-border 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 8px rgba(0, 212, 255, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+        }
+
+        .team-inline-label {
+            color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+        }
+
+        .team-inline-avatars {
+            display: flex; gap: 8px;
+        }
+
+        .team-inline-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 2px solid var(--border-color);
+            object-fit: cover;
+            transition: all 0.3s;
+            background: var(--bg-card);
+        }
+
+        .team-inline-avatar:hover {
+            border-color: var(--accent-cyan);
+            transform: scale(1.15);
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800;
+            margin-bottom: 16px; letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem; color: var(--text-secondary);
+            max-width: 600px; margin-bottom: 40px;
+        }
+
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            padding: 14px 32px; border-radius: 10px; font-size: 1rem; font-weight: 600;
+            transition: all 0.3s; cursor: pointer; border: none; display: inline-flex;
+            align-items: center; gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), #0090cc);
+            color: #fff; box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent; border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent-cyan); color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        /* ===== CAR ===== */
+        .car-section { margin-top: 50px; position: relative; }
+
+        .car-wrapper {
+            position: relative; display: inline-block; cursor: pointer;
+            user-select: none; -webkit-user-select: none;
+        }
+
+        .car-svg {
+            width: 380px; max-width: 90vw; height: auto;
+            filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.6));
+            transition: filter 0.3s;
+        }
+
+        .car-wrapper:hover .car-svg {
+            filter: drop-shadow(0 8px 40px rgba(0, 212, 255, 0.3));
+        }
+
+        .click-counter {
+            position: absolute; top: -10px; right: -10px;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1rem; color: #fff;
+            opacity: 0; transform: scale(0); transition: all 0.3s;
+        }
+        .click-counter.show { opacity: 1; transform: scale(1); }
+
+        .car-hint {
+            margin-top: 12px; font-size: 0.85rem; color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .smoke-particle {
+            position: absolute; width: 24px; height: 24px;
+            background: radial-gradient(circle, rgba(180, 180, 180, 0.6), transparent);
+            border-radius: 50%; pointer-events: none;
+            animation: smokeAnim 1.2s ease-out forwards;
+        }
+
+        @keyframes smokeAnim {
+            0% { opacity: 0.8; transform: scale(1) translate(0, 0); }
+            100% { opacity: 0; transform: scale(3) translate(-80px, -30px); }
+        }
+
+        @keyframes driveAway {
+            0% { transform: translateX(0) rotate(0deg); }
+            15% { transform: translateX(-30px) rotate(-1deg); }
+            100% { transform: translateX(150vw) rotate(0deg); }
+        }
+
+        @keyframes wheelSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .wheel-group.spinning circle,
+        .wheel-group.spinning line {
+            animation: wheelSpin 0.15s linear infinite;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+        }
+
+        .section-label {
+            display: inline-block; padding: 6px 16px; border-radius: 50px;
+            border: 1px solid var(--accent-cyan); color: var(--accent-cyan);
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--text-secondary); font-size: 1.05rem;
+            max-width: 600px; margin-bottom: 48px;
+        }
+
+        /* ===== SERVER CARD ===== */
+        .server-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .server-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 32px; position: relative;
+            overflow: hidden; transition: all 0.3s;
+        }
+
+        .server-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+        }
+
+        .server-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .server-tag {
+            display: inline-block; padding: 5px 14px; border-radius: 50px;
+            border: 1px solid var(--accent-cyan); color: var(--accent-cyan);
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; margin-bottom: 16px;
+        }
+
+        .server-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+
+        .server-card p {
+            color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .server-meta {
+            display: flex; align-items: center; gap: 8px;
+            color: var(--text-secondary); font-size: 0.9rem;
+            padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .server-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--accent-cyan); font-weight: 600; font-size: 0.9rem;
+            margin-top: 16px; transition: gap 0.3s;
+        }
+        .server-link:hover { gap: 12px; }
+
+        /* ===== TEAM PAGE ===== */
+        .team-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .team-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 32px; text-align: center;
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .team-avatar-large {
+            width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 20px;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+                        linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)) border-box;
+            transition: all 0.3s;
+        }
+
+        .team-card:hover .team-avatar-large {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .team-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+
+        .team-role {
+            color: var(--accent-magenta); font-size: 0.9rem;
+            font-weight: 600; margin-bottom: 8px;
+        }
+
+        .team-discord {
+            color: var(--text-secondary); font-size: 0.85rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ===== FORUM PAGE ===== */
+        .forum-hero { text-align: center; padding: 100px 24px 60px; }
+        .forum-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 16px; }
+        .forum-hero p { color: var(--text-secondary); font-size: 1.1rem; max-width: 500px; margin: 0 auto 32px; }
+
+        .forum-features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; max-width: 900px; margin: 0 auto;
+        }
+
+        .forum-feature {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 24px; text-align: center;
+            transition: all 0.3s;
+        }
+        .forum-feature:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .forum-feature-icon {
+            width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 16px;
+            background: rgba(0, 212, 255, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .forum-feature h3 { font-size: 1rem; margin-bottom: 8px; }
+        .forum-feature p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* ===== DISCORD PAGE ===== */
+        .discord-hero { text-align: center; padding: 100px 24px 60px; }
+        .discord-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 16px; }
+        .discord-hero p { color: var(--text-secondary); font-size: 1.1rem; max-width: 500px; margin: 0 auto 32px; }
+
+        .discord-stats {
+            display: flex; gap: 32px; justify-content: center;
+            margin-bottom: 40px; flex-wrap: wrap;
+        }
+
+        .discord-stat { text-align: center; }
+
+        .discord-stat-number {
+            font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .discord-stat-label {
+            color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 24px; text-align: center;
+            background: rgba(11, 14, 20, 0.8);
+        }
+
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+        .footer-links {
+            display: flex; justify-content: center; gap: 24px;
+            margin-bottom: 20px; flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary); font-size: 0.9rem; transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--accent-cyan); }
+
+        .footer-copy { color: var(--text-secondary); font-size: 0.85rem; }
+        .footer-made { color: var(--accent-magenta); font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(11, 14, 20, 0.98); flex-direction: column;
+                padding: 16px 24px; border-bottom: 1px solid var(--border-color);
+            }
+            nav.open { display: flex; }
+            .hero h1 { font-size: 2.2rem; }
+            .car-svg { width: 280px; }
+            .section { padding: 60px 16px; }
+            .hero-top-row { gap: 16px; }
+            .team-inline-label { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="header-inner">
+        <a href="#" class="logo" onclick="showPage('home')">PROVINCE RP</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Меню">&#9776;</button>
+        <nav id="mainNav">
+            <a href="#" class="active" data-page="home" onclick="showPage('home')">Главная</a>
+            <a href="#" data-page="servers" onclick="showPage('servers')">Серверы</a>
+            <a href="#" data-page="forum" onclick="showPage('forum')">Форум</a>
+            <a href="#" data-page="discord" onclick="showPage('discord')">Discord</a>
+            <a href="#" data-page="team" onclick="showPage('team')">Команда</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== PAGE: HOME ===== -->
+<div class="page active" id="page-home">
+    <section class="hero">
+        <!-- Верхняя строка: Бейдж + Команда -->
+        <div class="hero-top-row">
+            <div class="hero-badge">Medium RP</div>
+            <span class="team-inline-label">Команда проекта:</span>
+            <div class="team-inline-avatars">
+                <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-inline-avatar" title="FLY">
+                <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-inline-avatar" title="Markell">
+                <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-inline-avatar" title="-_ZEIROKS_-">
+            </div>
+        </div>
+
+        <h1><span>Province RP</span></h1>
+        <p class="hero-subtitle">Ролевой сервер с балансом между свободой и правилами. Работа, бизнес, фракции и живая городская жизнь.</p>
+        <div class="hero-buttons">
+            <a href="http://provincerp.xsph.ru/" target="_blank" class="btn btn-primary">Перейти на форум</a>
+            <a href="https://discord.gg/8FvrPYCCBu" target="_blank" class="btn btn-outline">Наш Discord</a>
+        </div>
+
+        <!-- ВАЗ 2107 -->
+        <div class="car-section">
+            <div class="car-wrapper" id="carWrapper" onclick="handleCarClick()">
+                <svg class="car-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="250" cy="195" rx="180" ry="12" fill="rgba(0,0,0,0.4)" filter="blur(6px)"/>
+                    <path d="M 60 145 L 60 120 Q 60 110 70 105 L 130 85 L 160 72 L 340 72 L 370 85 L 430 105 Q 440 110 440 120 L 440 145 Z" fill="#2a2a2a" stroke="#444" stroke-width="1"/>
+                    <path d="M 130 85 L 155 58 Q 160 52 170 52 L 320 52 Q 330 52 335 58 L 360 85" fill="#333" stroke="#555" stroke-width="1"/>
+                    <path d="M 155 82 L 172 58 L 230 58 L 230 82 Z" fill="rgba(30, 60, 90, 0.7)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="0.5"/>
+                    <path d="M 240 58 L 318 58 L 340 82 L 240 82 Z" fill="rgba(30, 60, 90, 0.7)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="0.5"/>
+                    <rect x="175" y="62" width="52" height="18" rx="2" fill="rgba(25, 50, 80, 0.6)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5"/>
+                    <rect x="242" y="62" width="65" height="18" rx="2" fill="rgba(25, 50, 80, 0.6)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5"/>
+                    <line x1="70" y1="105" x2="130" y2="85" stroke="#555" stroke-width="0.5"/>
+                    <line x1="360" y1="85" x2="430" y2="105" stroke="#555" stroke-width="0.5"/>
+                    <rect x="438" y="125" width="14" height="22" rx="3" fill="#3a3a3a" stroke="#555" stroke-width="0.5"/>
+                    <rect x="48" y="125" width="14" height="22" rx="3" fill="#3a3a3a" stroke="#555" stroke-width="0.5"/>
+                    <rect x="432" y="112" width="10" height="8" rx="2" fill="#ffe566" opacity="0.9">
+                        <animate attributeName="opacity" values="0.9;0.6;0.9" dur="3s" repeatCount="indefinite"/>
+                    </rect>
+                    <rect x="55" y="112" width="10" height="8" rx="2" fill="#cc2222" opacity="0.9">
+                        <animate attributeName="opacity" values="0.9;0.6;0.9" dur="3s" repeatCount="indefinite"/>
+                    </rect>
+                    <rect x="438" y="108" width="8" height="14" rx="1" fill="#222" stroke="#444" stroke-width="0.5"/>
+                    <line x1="440" y1="112" x2="444" y2="112" stroke="#555" stroke-width="0.5"/>
+                    <line x1="440" y1="116" x2="444" y2="116" stroke="#555" stroke-width="0.5"/>
+                    <line x1="440" y1="120" x2="444" y2="120" stroke="#555" stroke-width="0.5"/>
+                    <line x1="235" y1="82" x2="235" y2="140" stroke="#444" stroke-width="0.8"/>
+                    <rect x="200" y="95" width="12" height="3" rx="1.5" fill="#555"/>
+                    <rect x="275" y="95" width="12" height="3" rx="1.5" fill="#555"/>
+                    <line x1="70" y1="125" x2="430" y2="125" stroke="#444" stroke-width="1"/>
+                    <rect x="80" y="142" width="340" height="5" rx="2" fill="#2a2a2a" stroke="#444" stroke-width="0.5"/>
+
+                    <g class="wheel-group" id="frontWheel" style="transform-origin: 380px 165px;">
+                        <circle cx="380" cy="165" r="28" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+                        <circle cx="380" cy="165" r="20" fill="#2a2a2a" stroke="#444" stroke-width="1"/>
+                        <circle cx="380" cy="165" r="8" fill="#555" stroke="#666" stroke-width="1"/>
+                        <circle cx="380" cy="165" r="3" fill="#888"/>
+                        <line x1="380" y1="147" x2="380" y2="155" stroke="#555" stroke-width="1.5"/>
+                        <line x1="380" y1="175" x2="380" y2="183" stroke="#555" stroke-width="1.5"/>
+                        <line x1="362" y1="165" x2="370" y2="165" stroke="#555" stroke-width="1.5"/>
+                        <line x1="390" y1="165" x2="398" y2="165" stroke="#555" stroke-width="1.5"/>
+                        <line x1="367" y1="152" x2="373" y2="158" stroke="#555" stroke-width="1.5"/>
+                        <line x1="387" y1="172" x2="393" y2="178" stroke="#555" stroke-width="1.5"/>
+                        <line x1="367" y1="178" x2="373" y2="172" stroke="#555" stroke-width="1.5"/>
+                        <line x1="387" y1="158" x2="393" y2="152" stroke="#555" stroke-width="1.5"/>
+                    </g>
+
+                    <g class="wheel-group" id="backWheel" style="transform-origin: 120px 165px;">
+                        <circle cx="120" cy="165" r="28" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+                        <circle cx="120" cy="165" r="20" fill="#2a2a2a" stroke="#444" stroke-width="1"/>
+                        <circle cx="120" cy="165" r="8" fill="#555" stroke="#666" stroke-width="1"/>
+                        <circle cx="120" cy="165" r="3" fill="#888"/>
+                        <line x1="120" y1="147" x2="120" y2="155" stroke="#555" stroke-width="1.5"/>
+                        <line x1="120" y1="175" x2="120" y2="183" stroke="#555" stroke-width="1.5"/>
+                        <line x1="102" y1="165" x2="110" y2="165" stroke="#555" stroke-width="1.5"/>
+                        <line x1="130" y1="165" x2="138" y2="165" stroke="#555" stroke-width="1.5"/>
+                        <line x1="107" y1="152" x2="113" y2="158" stroke="#555" stroke-width="1.5"/>
+                        <line x1="127" y1="172" x2="133" y2="178" stroke="#555" stroke-width="1.5"/>
+                        <line x1="107" y1="178" x2="113" y2="172" stroke="#555" stroke-width="1.5"/>
+                        <line x1="127" y1="158" x2="133" y2="152" stroke="#555" stroke-width="1.5"/>
+                    </g>
+
+                    <ellipse cx="250" cy="190" rx="160" ry="6" fill="rgba(0, 212, 255, 0.15)" filter="blur(4px)">
+                        <animate attributeName="opacity" values="0.15;0.3;0.15" dur="2.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                </svg>
+                <div class="click-counter" id="clickCounter">0</div>
+            </div>
+            <div class="car-hint">Нажми 5 раз, чтобы разогнаться</div>
+        </div>
+    </section>
+</div>
+
+<!-- ===== PAGE: SERVERS ===== -->
+<div class="page" id="page-servers">
+    <section class="section">
+        <div class="section-label">Серверы</div>
+        <h2 class="section-title">Наши проекты</h2>
+        <p class="section-desc">Один сервер — один стиль игры. Medium RP для тех, кто ценит баланс.</p>
+        <div class="server-grid">
+            <div class="server-card">
+                <div class="server-tag">Скоро</div>
+                <h3>Province RP</h3>
+                <p>Флагманский RP-сервер проекта: работа, бизнес, фракции, государство и большая жизнь города. Средний уровень ролевой игры — достаточно правил для погружения, достаточно свободы для творчества.</p>
+                <div class="server-meta"><span>Тип: Medium RP</span></div>
+                <div class="server-meta" style="margin-top: 8px;"><span>Запуск — совсем скоро</span></div>
+                <a href="https://discord.gg/8FvrPYCCBu" target="_blank" class="server-link">Следить в Discord &rarr;</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ===== PAGE: FORUM ===== -->
+<div class="page" id="page-forum">
+    <div class="forum-hero">
+        <div class="section-label">Сообщество</div>
+        <h1>Наш форум</h1>
+        <p>Центр общения Province RP. Заявки, жалобы, предложения и просто общение с игроками.</p>
+        <a href="http://provincerp.xsph.ru/" target="_blank" class="btn btn-primary">Перейти на форум</a>
+    </div>
+    <section class="section" style="padding-top: 20px;">
+        <div class="forum-features">
+            <div class="forum-feature">
+                <div class="forum-feature-icon">&#128221;</div>
+                <h3>Заявки на лидерство</h3>
+                <p>Подай заявку и стань главой организации или фракции</p>
+            </div>
+            <div class="forum-feature">
+                <div class="forum-feature-icon">&#9878;</div>
+                <h3>Жалобы и репорты</h3>
+                <p>Сообщи о нарушении правил — мы рассмотрим каждую заявку</p>
+            </div>
+            <div class="forum-feature">
+                <div class="forum-feature-icon">&#128172;</div>
+                <h3>Общение</h3>
+                <p>Свободное общение с другими игроками вне игры</p>
+            </div>
+            <div class="forum-feature">
+                <div class="forum-feature-icon">&#128214;</div>
+                <h3>Гайды и правила</h3>
+                <p>Все правила сервера и полезные руководства в одном месте</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ===== PAGE: DISCORD ===== -->
+<div class="page" id="page-discord">
+    <div class="discord-hero">
+        <div class="section-label">Discord</div>
+        <h1>Наш Discord-сервер</h1>
+        <p>Присоединяйся к сообществу Province RP. Новости, общение, поддержка и многое другое.</p>
+        <div class="discord-stats">
+            <div class="discord-stat">
+                <div class="discord-stat-number">24/7</div>
+                <div class="discord-stat-label">Онлайн поддержка</div>
+            </div>
+            <div class="discord-stat">
+                <div class="discord-stat-number">RP</div>
+                <div class="discord-stat-label">Ролевые каналы</div>
+            </div>
+            <div class="discord-stat">
+                <div class="discord-stat-number">&infin;</div>
+                <div class="discord-stat-label">Возможностей</div>
+            </div>
+        </div>
+        <a href="https://discord.gg/8FvrPYCCBu" target="_blank" class="btn btn-primary">Присоединиться</a>
+    </div>
+</div>
+
+<!-- ===== PAGE: TEAM ===== -->
+<div class="page" id="page-team">
+    <section class="section">
+        <div class="section-label">Команда</div>
+        <h2 class="section-title">Руководство проекта</h2>
+        <p class="section-desc">Люди, которые делают Province RP возможным.</p>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-avatar-large">
+                <h3>FLY</h3>
+                <div class="team-role">Руководитель</div>
+                <div class="team-discord">Discord: flyg1</div>
+            </div>
+            <div class="team-card">
+                <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-avatar-large">
+                <h3>Markell</h3>
+                <div class="team-role">Руководитель</div>
+                <div class="team-discord">Discord: jokka6346</div>
+            </div>
+            <div class="team-card">
+                <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-avatar-large">
+                <h3>-_ZEIROKS_-</h3>
+                <div class="team-role">Руководитель</div>
+                <div class="team-discord">Discord: .zeiroks.</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="#" onclick="showPage('home')">Главная</a>
+            <a href="#" onclick="showPage('servers')">Серверы</a>
+            <a href="http://provincerp.xsph.ru/" target="_blank">Форум</a>
+            <a href="https://discord.gg/8FvrPYCCBu" target="_blank">Discord</a>
+            <a href="#" onclick="showPage('team')">Команда</a>
+        </div>
+        <div class="footer-copy">&copy; 2026 Province RP. Все права защищены.</div>
+        <div class="footer-made">Сайт делал By Руководство Провинции РП</div>
+    </div>
+</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + pageId).classList.add('active');
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.querySelector('nav a[data-page="' + pageId + '"]').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('mainNav').classList.remove('open');
+    }
+
+    function toggleMenu() {
+        document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    let clickCount = 0;
+    let isDriving = false;
+    const carWrapper = document.getElementById('carWrapper');
+    const clickCounter = document.getElementById('clickCounter');
+    const frontWheel = document.getElementById('frontWheel');
+    const backWheel = document.getElementById('backWheel');
+
+    function handleCarClick() {
+        if (isDriving) return;
+        clickCount++;
+        clickCounter.textContent = clickCount;
+        clickCounter.classList.add('show');
+        carWrapper.style.transform = 'translateX(' + (Math.random() * 8 - 4) + 'px)';
+        setTimeout(() => { carWrapper.style.transform = 'translateX(0)'; }, 80);
+        if (clickCount >= 3) createSmoke();
+        if (clickCount >= 5) driveAway();
+        setTimeout(() => { if (clickCount < 5) clickCounter.classList.remove('show'); }, 2000);
+    }
+
+    function createSmoke() {
+        const smoke = document.createElement('div');
+        smoke.className = 'smoke-particle';
+        smoke.style.left = '10px';
+        smoke.style.bottom = '130px';
+        carWrapper.appendChild(smoke);
+        setTimeout(() => smoke.remove(), 1200);
+    }
+
+    function driveAway() {
+        isDriving = true;
+        frontWheel.classList.add('spinning');
+        backWheel.classList.add('spinning');
+        const smokeInterval = setInterval(createSmoke, 80);
+        setTimeout(() => {
+            carWrapper.style.transition = 'none';
+            carWrapper.style.animation = 'driveAway 2s ease-in forwards';
+            setTimeout(() => {
+                clearInterval(smokeInterval);
+                setTimeout(resetCar, 2500);
+            }, 2000);
+        }, 400);
+    }
+
+    function resetCar() {
+        carWrapper.style.animation = 'none';
+        carWrapper.style.transition = 'transform 0.5s ease';
+        carWrapper.style.transform = 'translateX(0)';
+        frontWheel.classList.remove('spinning');
+        backWheel.classList.remove('spinning');
+        clickCount = 0;
+        clickCounter.textContent = '0';
+        clickCounter.classList.remove('show');
+        isDriving = false;
+        setTimeout(() => { carWrapper.style.transition = ''; }, 600);
+    }
+</script>
+
+</body>
+</html>
