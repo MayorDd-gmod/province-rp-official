@@ -100,7 +100,6 @@
             pointer-events: none;
         }
 
-        /* Верхняя строка: Бейдж + Команда */
         .hero-top-row {
             display: flex; align-items: center; gap: 24px;
             margin-bottom: 24px; flex-wrap: wrap; justify-content: center;
@@ -239,8 +238,7 @@
             to { transform: rotate(360deg); }
         }
 
-        .wheel-group.spinning circle,
-        .wheel-group.spinning line {
+        .wheel-group.spinning {
             animation: wheelSpin 0.15s linear infinite;
         }
 
@@ -323,16 +321,23 @@
             gap: 24px;
         }
 
+        .team-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
         .team-card {
             background: var(--bg-card); border: 1px solid var(--border-color);
             border-radius: 16px; padding: 32px; text-align: center;
             transition: all 0.3s;
         }
 
-        .team-card:hover {
+        .team-card-link:hover .team-card {
             background: var(--bg-card-hover);
             border-color: rgba(0, 212, 255, 0.3);
             transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.15);
         }
 
         .team-avatar-large {
@@ -344,7 +349,7 @@
             transition: all 0.3s;
         }
 
-        .team-card:hover .team-avatar-large {
+        .team-card-link:hover .team-avatar-large {
             border-color: var(--accent-cyan);
             box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
         }
@@ -478,9 +483,21 @@
             <div class="hero-badge">Medium RP</div>
             <span class="team-inline-label">Команда проекта:</span>
             <div class="team-inline-avatars">
-                <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-inline-avatar" title="FLY">
-                <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-inline-avatar" title="Markell">
-                <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-inline-avatar" title="-_ZEIROKS_-">
+                <a href="https://discord.com/users/784334875192852540" target="_blank" title="FLY">
+                    <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-inline-avatar">
+                </a>
+                <a href="https://discord.com/users/70549555395323501532" target="_blank" title="Markell">
+                    <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-inline-avatar">
+                </a>
+                <a href="https://discord.com/users/1141549579196710992" target="_blank" title="-_ZEIROKS_-">
+                    <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-inline-avatar">
+                </a>
+                <a href="https://discord.com/users/453523609181356032" target="_blank" title="kido">
+                    <img src="https://s.fotora.ru/320196ad0f917bfe.png" alt="kido" class="team-inline-avatar">
+                </a>
+                <a href="https://discord.com/users/1284408939349409803" target="_blank" title="Dunya">
+                    <img src="https://s.fotora.ru/46bdb8e47ceb80ee.png" alt="Dunya" class="team-inline-avatar">
+                </a>
             </div>
         </div>
 
@@ -647,24 +664,55 @@
         <h2 class="section-title">Руководство проекта</h2>
         <p class="section-desc">Люди, которые делают Province RP возможным.</p>
         <div class="team-grid">
-            <div class="team-card">
-                <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-avatar-large">
-                <h3>FLY</h3>
-                <div class="team-role">Руководитель</div>
-                <div class="team-discord">Discord: flyg1</div>
-            </div>
-            <div class="team-card">
-                <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-avatar-large">
-                <h3>Markell</h3>
-                <div class="team-role">Руководитель</div>
-                <div class="team-discord">Discord: jokka6346</div>
-            </div>
-            <div class="team-card">
-                <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-avatar-large">
-                <h3>-_ZEIROKS_-</h3>
-                <div class="team-role">Руководитель</div>
-                <div class="team-discord">Discord: .zeiroks.</div>
-            </div>
+            <!-- FLY -->
+            <a href="https://discord.com/users/784334875192852540" target="_blank" class="team-card-link">
+                <div class="team-card">
+                    <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-avatar-large">
+                    <h3>FLY</h3>
+                    <div class="team-role">Руководитель</div>
+                    <div class="team-discord">Discord: flyg1</div>
+                </div>
+            </a>
+
+            <!-- Markell -->
+            <a href="https://discord.com/users/70549555395323501532" target="_blank" class="team-card-link">
+                <div class="team-card">
+                    <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-avatar-large">
+                    <h3>Markell</h3>
+                    <div class="team-role">Руководитель</div>
+                    <div class="team-discord">Discord: jokka6346</div>
+                </div>
+            </a>
+
+            <!-- -_ZEIROKS_- -->
+            <a href="https://discord.com/users/1141549579196710992" target="_blank" class="team-card-link">
+                <div class="team-card">
+                    <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-avatar-large">
+                    <h3>-_ZEIROKS_-</h3>
+                    <div class="team-role">Руководитель</div>
+                    <div class="team-discord">Discord: .zeiroks.</div>
+                </div>
+            </a>
+
+            <!-- kido -->
+            <a href="https://discord.com/users/453523609181356032" target="_blank" class="team-card-link">
+                <div class="team-card">
+                    <img src="https://s.fotora.ru/320196ad0f917bfe.png" alt="kido" class="team-avatar-large">
+                    <h3>kido</h3>
+                    <div class="team-role">Технический разработчик</div>
+                    <div class="team-discord">Discord: es1box</div>
+                </div>
+            </a>
+
+            <!-- Dunya -->
+            <a href="https://discord.com/users/1284408939349409803" target="_blank" class="team-card-link">
+                <div class="team-card">
+                    <img src="https://s.fotora.ru/46bdb8e47ceb80ee.png" alt="Dunya" class="team-avatar-large">
+                    <h3>Dunya</h3>
+                    <div class="team-role">Технический разработчик</div>
+                    <div class="team-discord">Discord: steamgmod</div>
+                </div>
+            </a>
         </div>
     </section>
 </div>
@@ -730,6 +778,7 @@
         isDriving = true;
         frontWheel.classList.add('spinning');
         backWheel.classList.add('spinning');
+        
         const smokeInterval = setInterval(createSmoke, 80);
         setTimeout(() => {
             carWrapper.style.transition = 'none';
