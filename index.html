@@ -417,7 +417,13 @@
 
         /* ===== FORUM & DISCORD PAGES ===== */
         .forum-hero, .discord-hero { 
-            text-align: center; padding: 100px 24px 60px; 
+            text-align: center; 
+            padding: 40px 24px 60px; 
+            min-height: calc(100vh - 80px); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; 
         }
         
         .forum-hero h1, .discord-hero h1 { 
@@ -433,6 +439,11 @@
         .forum-features, .discord-stats {
             display: flex; gap: 20px; justify-content: center;
             margin: 40px auto 0; flex-wrap: wrap; max-width: 900px;
+        }
+
+        /* ИСПРАВЛЕНИЕ: Добавлен отступ для кнопки в Discord Hero */
+        .discord-hero .btn {
+            margin-top: 30px; 
         }
 
         .forum-feature, .discord-stat { text-align: center; }
