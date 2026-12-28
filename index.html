@@ -5,7 +5,13 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Province RP — Официальный сайт</title>
+    
+    <!-- ФАВИКОН -->
+    <link rel="icon" type="image/png" href="https://s.fotora.ru/79ae06a64ce951d0.png">
+    <link rel="shortcut icon" type="image/png" href="https://s.fotora.ru/79ae06a64ce951d0.png">
+
     <style>
+        /* СБРОС СТИЛЕЙ */
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
@@ -24,12 +30,9 @@
             color: var(--text-primary);
             line-height: 1.6;
             overflow-x: hidden;
-            
-            /* ФОН НА ВСЕМ САЙТЕ */
             background: url('https://s.fotora.ru/894ef3602a8bf04f.png') no-repeat center center / cover fixed;
         }
 
-        /* Затемнение фона для читаемости */
         body::before {
             content: ''; position: fixed; inset: 0;
             background: linear-gradient(to bottom, rgba(11, 14, 20, 0.6) 0%, rgba(11, 14, 20, 0.85) 100%);
@@ -38,7 +41,7 @@
 
         a { text-decoration: none; color: inherit; }
 
-        /* ===== HEADER ===== */
+        /* ШАПКА */
         header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
             background: rgba(11, 14, 20, 0.8);
@@ -82,7 +85,7 @@
             font-size: 1.5rem; cursor: pointer;
         }
 
-        /* ===== PAGES ===== */
+        /* СТРАНИЦЫ */
         .page {
             display: none; min-height: 100vh; padding-top: 80px;
             animation: fadeIn 0.5s ease;
@@ -94,7 +97,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== HERO ===== */
+        /* ГЛАВНЫЙ ЭКРАН */
         .hero {
             min-height: calc(100vh - 80px);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -187,7 +190,7 @@
             background: rgba(0, 212, 255, 0.1);
         }
 
-        /* ===== CAR & IP REVEAL ===== */
+        /* МАШИНА И IP */
         .car-section { 
             margin-top: 50px; position: relative; 
             height: 320px; display: flex; flex-direction: column; 
@@ -226,7 +229,6 @@
             letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
         }
 
-        /* IP Panel Styles */
         .ip-panel {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
             background: rgba(11, 14, 20, 0.95); border: 2px solid var(--accent-cyan);
@@ -275,7 +277,7 @@
 
         @keyframes driveAway {
             0% { transform: translateX(0); }
-            10% { transform: translateX(-30px); } /* Откат перед стартом */
+            10% { transform: translateX(-30px); }
             100% { transform: translateX(150vw); }
         }
 
@@ -290,7 +292,7 @@
             75% { transform: translateY(1px) rotate(0.5deg); }
         }
 
-        /* ===== SECTIONS ===== */
+        /* ОБЩИЕ СЕКЦИИ */
         .section {
             max-width: 1200px; margin: 0 auto; padding: 80px 24px;
         }
@@ -314,7 +316,7 @@
             max-width: 600px; margin-bottom: 48px; text-shadow: 0 2px 5px rgba(0,0,0,0.8);
         }
 
-        /* ===== SERVER CARD ===== */
+        /* КАРТОЧКИ СЕРВЕРОВ */
         .server-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 24px;
@@ -347,12 +349,8 @@
         }
 
         .server-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
-
-        .server-card p {
-            color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px;
-            line-height: 1.7;
-        }
-
+        .server-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.7; }
+        
         .server-meta {
             display: flex; align-items: center; gap: 8px;
             color: var(--text-secondary); font-size: 0.9rem;
@@ -366,15 +364,13 @@
         }
         .server-link:hover { gap: 12px; }
 
-        /* ===== TEAM PAGE ===== */
+        /* КОМАНДА */
         .team-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 24px;
         }
 
-        .team-card-link {
-            text-decoration: none; color: inherit; display: block;
-        }
+        .team-card-link { text-decoration: none; color: inherit; display: block; }
 
         .team-card {
             background: var(--bg-card); border: 1px solid var(--border-color);
@@ -404,18 +400,10 @@
         }
 
         .team-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+        .team-role { color: var(--accent-magenta); font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+        .team-discord { color: var(--text-secondary); font-size: 0.85rem; font-family: 'Courier New', monospace; }
 
-        .team-role {
-            color: var(--accent-magenta); font-size: 0.9rem;
-            font-weight: 600; margin-bottom: 8px;
-        }
-
-        .team-discord {
-            color: var(--text-secondary); font-size: 0.85rem;
-            font-family: 'Courier New', monospace;
-        }
-
-        /* ===== FORUM & DISCORD PAGES ===== */
+        /* DISCORD & FORUM HERO */
         .forum-hero, .discord-hero { 
             text-align: center; 
             padding: 40px 24px 60px; 
@@ -441,10 +429,8 @@
             margin: 40px auto 0; flex-wrap: wrap; max-width: 900px;
         }
 
-        /* ИСПРАВЛЕНИЕ: Добавлен отступ для кнопки в Discord Hero */
-        .discord-hero .btn {
-            margin-top: 30px; 
-        }
+        /* ОТСТУП ДЛЯ КНОПКИ В DISCORD */
+        .discord-hero .btn { margin-top: 30px; }
 
         .forum-feature, .discord-stat { text-align: center; }
         
@@ -470,7 +456,7 @@
 
         .discord-stat-label { color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px; }
 
-        /* ===== FOOTER ===== */
+        /* ФУТЕР */
         footer {
             border-top: 1px solid var(--border-color);
             padding: 40px 24px; text-align: center;
@@ -479,21 +465,13 @@
         }
 
         .footer-inner { max-width: 1200px; margin: 0 auto; }
-
-        .footer-links {
-            display: flex; justify-content: center; gap: 24px;
-            margin-bottom: 20px; flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary); font-size: 0.9rem; transition: color 0.3s;
-        }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-secondary); font-size: 0.9rem; transition: color 0.3s; }
         .footer-links a:hover { color: var(--accent-cyan); }
-
         .footer-copy { color: var(--text-secondary); font-size: 0.85rem; }
         .footer-made { color: var(--accent-magenta); font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
 
-        /* ===== RESPONSIVE ===== */
+        /* АДАПТИВНОСТЬ */
         @media (max-width: 768px) {
             .menu-toggle { display: block; }
             nav {
@@ -513,7 +491,7 @@
 </head>
 <body>
 
-<!-- ===== HEADER ===== -->
+<!-- ШАПКА -->
 <header>
     <div class="header-inner">
         <a href="#" class="logo" onclick="showPage('home')">PROVINCE RP</a>
@@ -528,29 +506,18 @@
     </div>
 </header>
 
-<!-- ===== PAGE: HOME ===== -->
+<!-- ГЛАВНАЯ -->
 <div class="page active" id="page-home">
     <section class="hero">
-        <!-- Верхняя строка: Бейдж + Команда -->
         <div class="hero-top-row">
             <div class="hero-badge">Medium RP</div>
             <span class="team-inline-label">Команда проекта:</span>
             <div class="team-inline-avatars">
-                <a href="https://discord.com/users/784334875192852540" target="_blank" title="FLY">
-                    <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-inline-avatar">
-                </a>
-                <a href="https://discord.com/users/70549555395323501532" target="_blank" title="Markell">
-                    <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-inline-avatar">
-                </a>
-                <a href="https://discord.com/users/1141549579196710992" target="_blank" title="-_ZEIROKS_-">
-                    <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-inline-avatar">
-                </a>
-                <a href="https://discord.com/users/453523609181356032" target="_blank" title="kido">
-                    <img src="https://s.fotora.ru/320196ad0f917bfe.png" alt="kido" class="team-inline-avatar">
-                </a>
-                <a href="https://discord.com/users/1284408939349409803" target="_blank" title="Dunya">
-                    <img src="https://s.fotora.ru/46bdb8e47ceb80ee.png" alt="Dunya" class="team-inline-avatar">
-                </a>
+                <a href="https://discord.com/users/784334875192852540" target="_blank" title="FLY"><img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-inline-avatar"></a>
+                <a href="https://discord.com/users/70549555395323501532" target="_blank" title="Markell"><img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-inline-avatar"></a>
+                <a href="https://discord.com/users/1141549579196710992" target="_blank" title="-_ZEIROKS_-"><img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-inline-avatar"></a>
+                <a href="https://discord.com/users/453523609181356032" target="_blank" title="kido"><img src="https://s.fotora.ru/320196ad0f917bfe.png" alt="kido" class="team-inline-avatar"></a>
+                <a href="https://discord.com/users/1284408939349409803" target="_blank" title="Dunya"><img src="https://s.fotora.ru/46bdb8e47ceb80ee.png" alt="Dunya" class="team-inline-avatar"></a>
             </div>
         </div>
 
@@ -561,95 +528,48 @@
             <a href="https://discord.gg/8FvrPYCCBu" target="_blank" class="btn btn-outline">Наш Discord</a>
         </div>
 
-        <!-- РЕАЛИСТИЧНЫЕ ЖИГУЛИ С ПРОГРЕВОМ -->
         <div class="car-section">
             <div class="car-wrapper" id="carWrapper" onclick="handleCarClick()">
                 <svg class="car-svg" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Тень под машиной -->
                     <ellipse cx="300" cy="245" rx="220" ry="15" fill="rgba(0,0,0,0.7)" filter="blur(8px)"/>
-
-                    <!-- Кузов (основа) -->
-                    <path d="M 80 180 L 80 150 Q 80 135 95 125 L 160 100 L 190 80 L 410 80 L 440 100 L 505 125 Q 520 135 520 150 L 520 180 Z" 
-                          fill="#2a2a2a" stroke="#111" stroke-width="2"/>
-                    
-                    <!-- Крыша -->
-                    <path d="M 160 100 L 185 65 Q 190 55 205 55 L 395 55 Q 410 55 415 65 L 440 100" 
-                          fill="#333" stroke="#111" stroke-width="2"/>
-
-                    <!-- Лобовое стекло -->
-                    <path d="M 185 95 L 205 65 L 260 65 L 260 95 Z" 
-                          fill="rgba(40, 70, 100, 0.8)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="1"/>
-                    
-                    <!-- Заднее стекло -->
-                    <path d="M 270 65 L 390 65 L 410 95 L 270 95 Z" 
-                          fill="rgba(40, 70, 100, 0.8)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="1"/>
-
-                    <!-- Боковые окна -->
+                    <path d="M 80 180 L 80 150 Q 80 135 95 125 L 160 100 L 190 80 L 410 80 L 440 100 L 505 125 Q 520 135 520 150 L 520 180 Z" fill="#2a2a2a" stroke="#111" stroke-width="2"/>
+                    <path d="M 160 100 L 185 65 Q 190 55 205 55 L 395 55 Q 410 55 415 65 L 440 100" fill="#333" stroke="#111" stroke-width="2"/>
+                    <path d="M 185 95 L 205 65 L 260 65 L 260 95 Z" fill="rgba(40, 70, 100, 0.8)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="1"/>
+                    <path d="M 270 65 L 390 65 L 410 95 L 270 95 Z" fill="rgba(40, 70, 100, 0.8)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="1"/>
                     <rect x="210" y="70" width="50" height="20" rx="2" fill="rgba(30, 50, 80, 0.7)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5"/>
                     <rect x="275" y="70" width="105" height="20" rx="2" fill="rgba(30, 50, 80, 0.7)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5"/>
-
-                    <!-- Хромированный молдинг по боку -->
                     <line x1="95" y1="155" x2="505" y2="155" stroke="#aaa" stroke-width="2"/>
                     <line x1="95" y1="157" x2="505" y2="157" stroke="#666" stroke-width="1"/>
-
-                    <!-- Передний бампер (хром) -->
                     <rect x="515" y="160" width="15" height="30" rx="4" fill="#ccc" stroke="#888" stroke-width="1"/>
                     <rect x="518" y="165" width="8" height="20" rx="2" fill="#eee"/>
-
-                    <!-- Задний бампер (хром) -->
                     <rect x="70" y="160" width="15" height="30" rx="4" fill="#ccc" stroke="#888" stroke-width="1"/>
                     <rect x="74" y="165" width="8" height="20" rx="2" fill="#eee"/>
-
-                    <!-- Решетка радиатора -->
                     <rect x="510" y="130" width="12" height="25" rx="2" fill="#111" stroke="#444" stroke-width="1"/>
                     <line x1="512" y1="135" x2="520" y2="135" stroke="#555" stroke-width="1"/>
                     <line x1="512" y1="140" x2="520" y2="140" stroke="#555" stroke-width="1"/>
                     <line x1="512" y1="145" x2="520" y2="145" stroke="#555" stroke-width="1"/>
                     <line x1="512" y1="150" x2="520" y2="150" stroke="#555" stroke-width="1"/>
-
-                    <!-- Фары передние -->
-                    <rect x="512" y="130" width="8" height="12" rx="2" fill="#ffffcc" stroke="#ddd" stroke-width="1">
-                        <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/>
-                    </rect>
-
-                    <!-- Фары задние -->
-                    <rect x="80" y="130" width="8" height="12" rx="2" fill="#cc2222" stroke="#aa1111" stroke-width="1">
-                        <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/>
-                    </rect>
-
-                    <!-- Дверные линии -->
+                    <rect x="512" y="130" width="8" height="12" rx="2" fill="#ffffcc" stroke="#ddd" stroke-width="1"><animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/></rect>
+                    <rect x="80" y="130" width="8" height="12" rx="2" fill="#cc2222" stroke="#aa1111" stroke-width="1"><animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/></rect>
                     <line x1="265" y1="95" x2="265" y2="175" stroke="#444" stroke-width="1.5"/>
-                    
-                    <!-- Ручки дверей -->
                     <rect x="230" y="115" width="15" height="4" rx="2" fill="#666"/>
                     <rect x="320" y="115" width="15" height="4" rx="2" fill="#666"/>
-
-                    <!-- Зеркала -->
                     <path d="M 195 95 L 185 90 L 185 100 Z" fill="#333" stroke="#555" stroke-width="1"/>
                     <path d="M 405 95 L 415 90 L 415 100 Z" fill="#333" stroke="#555" stroke-width="1"/>
-
-                    <!-- Номерной знак -->
                     <rect x="480" y="165" width="30" height="12" rx="1" fill="#fff" stroke="#ccc" stroke-width="1"/>
                     <text x="495" y="174" font-family="monospace" font-size="8" fill="#000" text-anchor="middle" font-weight="bold">RP 777</text>
-
-                    <!-- Пороги -->
                     <rect x="110" y="175" width="380" height="8" rx="2" fill="#222" stroke="#444" stroke-width="1"/>
-
-                    <!-- Колесо переднее (R13 с колпаком) -->
+                    
                     <g class="wheel-group" id="frontWheel" style="transform-origin: 450px 205px;">
                         <circle cx="450" cy="205" r="32" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
                         <circle cx="450" cy="205" r="24" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
-                        <!-- Колпак -->
                         <circle cx="450" cy="205" r="18" fill="#ddd" stroke="#bbb" stroke-width="1"/>
                         <circle cx="450" cy="205" r="6" fill="#999"/>
-                        <!-- Спицы колпака -->
                         <line x1="450" y1="189" x2="450" y2="221" stroke="#bbb" stroke-width="2"/>
                         <line x1="434" y1="205" x2="466" y2="205" stroke="#bbb" stroke-width="2"/>
                         <line x1="439" y1="194" x2="461" y2="216" stroke="#bbb" stroke-width="2"/>
                         <line x1="439" y1="216" x2="461" y2="194" stroke="#bbb" stroke-width="2"/>
                     </g>
-
-                    <!-- Колесо заднее -->
                     <g class="wheel-group" id="backWheel" style="transform-origin: 150px 205px;">
                         <circle cx="150" cy="205" r="32" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
                         <circle cx="150" cy="205" r="24" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
@@ -660,28 +580,22 @@
                         <line x1="139" y1="194" x2="161" y2="216" stroke="#bbb" stroke-width="2"/>
                         <line x1="139" y1="216" x2="161" y2="194" stroke="#bbb" stroke-width="2"/>
                     </g>
-
-                    <!-- Неоновая подсветка днища -->
-                    <ellipse cx="300" cy="235" rx="200" ry="8" fill="rgba(0, 212, 255, 0.15)" filter="blur(6px)">
-                        <animate attributeName="opacity" values="0.15;0.3;0.15" dur="2.5s" repeatCount="indefinite"/>
-                    </ellipse>
+                    <ellipse cx="300" cy="235" rx="200" ry="8" fill="rgba(0, 212, 255, 0.15)" filter="blur(6px)"><animate attributeName="opacity" values="0.15;0.3;0.15" dur="2.5s" repeatCount="indefinite"/></ellipse>
                 </svg>
                 <div class="click-counter" id="clickCounter">0</div>
             </div>
 
-            <!-- Панель IP (скрыта до уезда) -->
             <div class="ip-panel" id="ipPanel">
                 <div class="ip-label">Подключение к серверу</div>
                 <div class="ip-address" id="serverIp" onclick="copyIp()">212.41.29.129:28506</div>
                 <div class="copy-hint" id="copyHint">Нажми, чтобы скопировать</div>
             </div>
-
             <div class="car-hint" id="carHint">Нажми 5 раз, чтобы завести и уехать</div>
         </div>
     </section>
 </div>
 
-<!-- ===== PAGE: SERVERS ===== -->
+<!-- СЕРВЕРЫ -->
 <div class="page" id="page-servers">
     <section class="section">
         <div class="section-label">Серверы</div>
@@ -700,7 +614,7 @@
     </section>
 </div>
 
-<!-- ===== PAGE: FORUM ===== -->
+<!-- ФОРУМ -->
 <div class="page" id="page-forum">
     <div class="forum-hero">
         <div class="section-label">Сообщество</div>
@@ -710,115 +624,46 @@
     </div>
     <section class="section" style="padding-top: 20px;">
         <div class="forum-features">
-            <div class="forum-feature">
-                <div class="forum-feature-icon">&#128221;</div>
-                <h3>Заявки на лидерство</h3>
-                <p>Подай заявку и стань главой организации или фракции</p>
-            </div>
-            <div class="forum-feature">
-                <div class="forum-feature-icon">&#9878;</div>
-                <h3>Жалобы и репорты</h3>
-                <p>Сообщи о нарушении правил — мы рассмотрим каждую заявку</p>
-            </div>
-            <div class="forum-feature">
-                <div class="forum-feature-icon">&#128172;</div>
-                <h3>Общение</h3>
-                <p>Свободное общение с другими игроками вне игры</p>
-            </div>
-            <div class="forum-feature">
-                <div class="forum-feature-icon">&#128214;</div>
-                <h3>Гайды и правила</h3>
-                <p>Все правила сервера и полезные руководства в одном месте</p>
-            </div>
+            <div class="forum-feature"><div class="forum-feature-icon">&#128221;</div><h3>Заявки на лидерство</h3><p>Подай заявку и стань главой организации или фракции</p></div>
+            <div class="forum-feature"><div class="forum-feature-icon">&#9878;</div><h3>Жалобы и репорты</h3><p>Сообщи о нарушении правил — мы рассмотрим каждую заявку</p></div>
+            <div class="forum-feature"><div class="forum-feature-icon">&#128172;</div><h3>Общение</h3><p>Свободное общение с другими игроками вне игры</p></div>
+            <div class="forum-feature"><div class="forum-feature-icon">&#128214;</div><h3>Гайды и правила</h3><p>Все правила сервера и полезные руководства в одном месте</p></div>
         </div>
     </section>
 </div>
 
-<!-- ===== PAGE: DISCORD ===== -->
+<!-- DISCORD -->
 <div class="page" id="page-discord">
     <div class="discord-hero">
         <div class="section-label">Discord</div>
         <h1>Наш Discord-сервер</h1>
         <p>Присоединяйся к сообществу Province RP. Новости, общение, поддержка и многое другое.</p>
         <div class="discord-stats">
-            <div class="discord-stat">
-                <div class="discord-stat-number">24/7</div>
-                <div class="discord-stat-label">Онлайн поддержка</div>
-            </div>
-            <div class="discord-stat">
-                <div class="discord-stat-number">RP</div>
-                <div class="discord-stat-label">Ролевые каналы</div>
-            </div>
-            <div class="discord-stat">
-                <div class="discord-stat-number">&infin;</div>
-                <div class="discord-stat-label">Возможностей</div>
-            </div>
+            <div class="discord-stat"><div class="discord-stat-number">24/7</div><div class="discord-stat-label">Онлайн поддержка</div></div>
+            <div class="discord-stat"><div class="discord-stat-number">RP</div><div class="discord-stat-label">Ролевые каналы</div></div>
+            <div class="discord-stat"><div class="discord-stat-number">&infin;</div><div class="discord-stat-label">Возможностей</div></div>
         </div>
         <a href="https://discord.gg/8FvrPYCCBu" target="_blank" class="btn btn-primary">Присоединиться</a>
     </div>
 </div>
 
-<!-- ===== PAGE: TEAM ===== -->
+<!-- КОМАНДА -->
 <div class="page" id="page-team">
     <section class="section">
         <div class="section-label">Команда</div>
         <h2 class="section-title">Руководство проекта</h2>
         <p class="section-desc">Люди, которые делают Province RP возможным.</p>
         <div class="team-grid">
-            <!-- FLY -->
-            <a href="https://discord.com/users/784334875192852540" target="_blank" class="team-card-link">
-                <div class="team-card">
-                    <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-avatar-large">
-                    <h3>FLY</h3>
-                    <div class="team-role">Руководитель</div>
-                    <div class="team-discord">Discord: flyg1</div>
-                </div>
-            </a>
-
-            <!-- Markell -->
-            <a href="https://discord.com/users/70549555395323501532" target="_blank" class="team-card-link">
-                <div class="team-card">
-                    <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-avatar-large">
-                    <h3>Markell</h3>
-                    <div class="team-role">Руководитель</div>
-                    <div class="team-discord">Discord: jokka6346</div>
-                </div>
-            </a>
-
-            <!-- -_ZEIROKS_- -->
-            <a href="https://discord.com/users/1141549579196710992" target="_blank" class="team-card-link">
-                <div class="team-card">
-                    <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-avatar-large">
-                    <h3>-_ZEIROKS_-</h3>
-                    <div class="team-role">Руководитель</div>
-                    <div class="team-discord">Discord: .zeiroks.</div>
-                </div>
-            </a>
-
-            <!-- kido -->
-            <a href="https://discord.com/users/453523609181356032" target="_blank" class="team-card-link">
-                <div class="team-card">
-                    <img src="https://s.fotora.ru/320196ad0f917bfe.png" alt="kido" class="team-avatar-large">
-                    <h3>kido</h3>
-                    <div class="team-role">Технический разработчик</div>
-                    <div class="team-discord">Discord: es1box</div>
-                </div>
-            </a>
-
-            <!-- Dunya -->
-            <a href="https://discord.com/users/1284408939349409803" target="_blank" class="team-card-link">
-                <div class="team-card">
-                    <img src="https://s.fotora.ru/46bdb8e47ceb80ee.png" alt="Dunya" class="team-avatar-large">
-                    <h3>Dunya</h3>
-                    <div class="team-role">Технический разработчик</div>
-                    <div class="team-discord">Discord: steamgmod</div>
-                </div>
-            </a>
+            <a href="https://discord.com/users/784334875192852540" target="_blank" class="team-card-link"><div class="team-card"><img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-avatar-large"><h3>FLY</h3><div class="team-role">Руководитель</div><div class="team-discord">Discord: flyg1</div></div></a>
+            <a href="https://discord.com/users/70549555395323501532" target="_blank" class="team-card-link"><div class="team-card"><img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-avatar-large"><h3>Markell</h3><div class="team-role">Руководитель</div><div class="team-discord">Discord: jokka6346</div></div></a>
+            <a href="https://discord.com/users/1141549579196710992" target="_blank" class="team-card-link"><div class="team-card"><img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-avatar-large"><h3>-_ZEIROKS_-</h3><div class="team-role">Руководитель</div><div class="team-discord">Discord: .zeiroks.</div></div></a>
+            <a href="https://discord.com/users/453523609181356032" target="_blank" class="team-card-link"><div class="team-card"><img src="https://s.fotora.ru/320196ad0f917bfe.png" alt="kido" class="team-avatar-large"><h3>kido</h3><div class="team-role">Технический разработчик</div><div class="team-discord">Discord: es1box</div></div></a>
+            <a href="https://discord.com/users/1284408939349409803" target="_blank" class="team-card-link"><div class="team-card"><img src="https://s.fotora.ru/46bdb8e47ceb80ee.png" alt="Dunya" class="team-avatar-large"><h3>Dunya</h3><div class="team-role">Технический разработчик</div><div class="team-discord">Discord: steamgmod</div></div></a>
         </div>
     </section>
 </div>
 
-<!-- ===== FOOTER ===== -->
+<!-- ФУТЕР -->
 <footer>
     <div class="footer-inner">
         <div class="footer-links">
@@ -838,7 +683,8 @@
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById('page-' + pageId).classList.add('active');
         document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-        document.querySelector('nav a[data-page="' + pageId + '"]').classList.add('active');
+        const link = document.querySelector(`nav a[data-page="${pageId}"]`);
+        if(link) link.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         document.getElementById('mainNav').classList.remove('open');
     }
@@ -847,7 +693,6 @@
         document.getElementById('mainNav').classList.toggle('open');
     }
 
-    // ЛОГИКА МАШИНЫ С ПРОГРЕВОМ
     let clickCount = 0;
     let isDriving = false;
     const carWrapper = document.getElementById('carWrapper');
@@ -859,55 +704,22 @@
 
     function handleCarClick() {
         if (isDriving) return;
-
         clickCount++;
         clickCounter.textContent = clickCount;
         clickCounter.classList.add('show');
-
-        // Обновляем подсказку в зависимости от стадии
         updateHint(clickCount);
 
-        // Стадия 1: Зажигание (легкая вибрация)
-        if (clickCount === 1) {
-            carWrapper.style.animation = 'engineIdle 0.5s infinite';
-        }
+        if (clickCount === 1) carWrapper.style.animation = 'engineIdle 0.5s infinite';
+        if (clickCount === 2) { createSmoke(1); carWrapper.style.animation = 'engineIdle 0.4s infinite'; }
+        if (clickCount === 3) { createSmoke(2); carWrapper.style.animation = 'engineIdle 0.3s infinite'; }
+        if (clickCount === 4) { createSmoke(4); carWrapper.style.animation = 'engineRevving 0.15s infinite'; }
+        if (clickCount >= 5) driveAway();
 
-        // Стадия 2: Легкий дымок
-        if (clickCount === 2) {
-            createSmoke(1);
-            carWrapper.style.animation = 'engineIdle 0.4s infinite';
-        }
-
-        // Стадия 3: Больше дыма
-        if (clickCount === 3) {
-            createSmoke(2);
-            carWrapper.style.animation = 'engineIdle 0.3s infinite';
-        }
-
-        // Стадия 4: Густой дым, сильные обороты
-        if (clickCount === 4) {
-            createSmoke(4);
-            carWrapper.style.animation = 'engineRevving 0.15s infinite';
-        }
-
-        // Стадия 5: УЕЗД!
-        if (clickCount >= 5) {
-            driveAway();
-        }
-
-        setTimeout(() => { 
-            if (clickCount < 5) clickCounter.classList.remove('show'); 
-        }, 1500);
+        setTimeout(() => { if (clickCount < 5) clickCounter.classList.remove('show'); }, 1500);
     }
 
     function updateHint(count) {
-        const hints = [
-            "Нажми ещё раз...",
-            "Двигатель прогрет...",
-            "Обороты растут...",
-            "Газ в пол!",
-            "ПОЕХАЛИ!"
-        ];
+        const hints = ["Нажми ещё раз...", "Двигатель прогрет...", "Обороты растут...", "Газ в пол!", "ПОЕХАЛИ!"];
         if (count <= 5) carHint.innerText = hints[count - 1] || "Уехала...";
     }
 
@@ -916,14 +728,10 @@
             setTimeout(() => {
                 const smoke = document.createElement('div');
                 smoke.className = 'smoke-particle';
-                // Позиция выхлопной трубы (задняя часть машины)
                 smoke.style.left = '10px'; 
                 smoke.style.bottom = '150px';
-                
-                // Чем больше кликов, тем темнее дым
                 const opacity = 0.4 + (clickCount * 0.1);
                 smoke.style.background = `radial-gradient(circle, rgba(100,100,100,${opacity}), transparent)`;
-                
                 carWrapper.appendChild(smoke);
                 setTimeout(() => smoke.remove(), 1500);
             }, i * 100);
@@ -932,34 +740,25 @@
 
     function driveAway() {
         isDriving = true;
-        carWrapper.style.animation = 'none'; // Сброс вибрации
-        
-        // Резкий старт
+        carWrapper.style.animation = 'none';
         setTimeout(() => {
             carWrapper.style.transition = 'none';
             carWrapper.style.animation = 'driveAway 1.5s cubic-bezier(0.5, 0, 0.2, 1) forwards';
-            
-            // Показываем IP когда машина уезжает
             setTimeout(() => {
                 carWrapper.style.opacity = '0';
                 carWrapper.style.pointerEvents = 'none';
                 ipPanel.classList.add('show');
                 carHint.innerText = "Обнови страницу (F5), чтобы вернуть машину";
             }, 800);
-            
         }, 200);
     }
 
-    // Копирование IP
     function copyIp() {
         navigator.clipboard.writeText(serverIpText.innerText).then(() => {
             const originalText = copyHint.innerText;
             copyHint.innerText = "Скопировано в буфер!";
             copyHint.style.color = "#00d4ff";
-            setTimeout(() => { 
-                copyHint.innerText = originalText; 
-                copyHint.style.color = ""; 
-            }, 2000);
+            setTimeout(() => { copyHint.innerText = originalText; copyHint.style.color = ""; }, 2000);
         });
     }
 </script>
