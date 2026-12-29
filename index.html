@@ -15,16 +15,18 @@
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg-overlay: rgba(11, 14, 20, 0.85);
-            --bg-card: rgba(19, 26, 36, 0.75);
-            --bg-card-hover: rgba(24, 34, 48, 0.9);
-            --accent-cyan: #00d4ff;
-            --accent-magenta: #c850c0;
-            --text-primary: #e8ecf1;
-            --text-secondary: #a0aab5;
-            --border-color: rgba(0, 212, 255, 0.2);
+            /* ЗИМНЯЯ ЦВЕТОВАЯ ГАММА */
+            --bg-overlay: rgba(5, 10, 20, 0.9);
+            --bg-card: rgba(15, 25, 45, 0.75);
+            --bg-card-hover: rgba(20, 35, 60, 0.9);
+            --accent-cyan: #7dd3fc; /* Более холодный голубой */
+            --accent-magenta: #e0f2fe; /* Ледяной белый */
+            --text-primary: #f0f9ff;
+            --text-secondary: #bae6fd;
+            --border-color: rgba(125, 211, 252, 0.3);
             --tg-color: #2AABEE;
             --vk-color: #0077FF;
+            --snow-color: rgba(255, 255, 255, 0.8);
         }
 
         body {
@@ -35,20 +37,38 @@
             background: url('https://s.fotora.ru/894ef3602a8bf04f.png') no-repeat center center / cover fixed;
         }
 
+        /* ЗИМНЕЕ ЗАТЕМНЕНИЕ ФОНА */
         body::before {
             content: ''; position: fixed; inset: 0;
-            background: linear-gradient(to bottom, rgba(11, 14, 20, 0.6) 0%, rgba(11, 14, 20, 0.85) 100%);
+            background: linear-gradient(to bottom, rgba(5, 10, 20, 0.7) 0%, rgba(5, 10, 20, 0.95) 100%);
             z-index: -1; pointer-events: none;
+        }
+
+        /* ЭФФЕКТ ПАДАЮЩЕГО СНЕГА */
+        .snowflakes {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        
+        .snowflake {
+            position: absolute; top: -10px;
+            background: white; border-radius: 50%;
+            opacity: 0.8; animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) translateX(20px); }
         }
 
         a { text-decoration: none; color: inherit; }
 
-        /* ШАПКА */
+        /* ШАПКА С ЭФФЕКТОМ МОРОЗА И НОВОГОДНЕЙ ШАПКОЙ */
         header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(11, 14, 20, 0.8);
-            backdrop-filter: blur(16px);
+            background: rgba(5, 10, 20, 0.85);
+            backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(125, 211, 252, 0.1);
         }
 
         .header-inner {
@@ -57,11 +77,34 @@
             padding: 16px 24px;
         }
 
+        .logo-container {
+            position: relative;
+            display: inline-block;
+        }
+
         .logo {
             font-size: 1.5rem; font-weight: 800; letter-spacing: 2px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            background: linear-gradient(135deg, var(--accent-cyan), #fff);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text;
+            text-shadow: 0 0 20px rgba(125, 211, 252, 0.5);
+        }
+
+        /* Новогодняя шапка на логотипе */
+        .logo-container::after {
+            content: '🎅';
+            position: absolute;
+            top: -25px;
+            right: -15px;
+            font-size: 1.8rem;
+            transform: rotate(15deg);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            animation: hatBob 3s ease-in-out infinite;
+        }
+
+        @keyframes hatBob {
+            0%, 100% { transform: rotate(15deg) translateY(0); }
+            50% { transform: rotate(15deg) translateY(-3px); }
         }
 
         nav { display: flex; gap: 8px; }
@@ -73,13 +116,15 @@
         }
 
         nav a:hover, nav a.active {
-            color: var(--accent-cyan);
-            background: rgba(0, 212, 255, 0.1);
+            color: #fff;
+            background: rgba(125, 211, 252, 0.15);
+            text-shadow: 0 0 10px rgba(125, 211, 252, 0.8);
         }
 
         nav a.active::after {
             content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-            width: 60%; height: 2px; background: var(--accent-cyan); border-radius: 2px;
+            width: 60%; height: 2px; background: var(--accent-cyan); 
+            border-radius: 2px; box-shadow: 0 0 10px var(--accent-cyan);
         }
 
         .menu-toggle {
@@ -114,17 +159,18 @@
 
         .hero-badge {
             display: inline-block; padding: 8px 24px; border-radius: 50px;
-            border: 1px solid var(--accent-cyan); color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan); color: #fff;
             font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
             text-transform: uppercase;
-            background: rgba(0, 212, 255, 0.1);
+            background: rgba(125, 211, 252, 0.15);
             backdrop-filter: blur(4px);
             animation: pulse-border 2s ease-in-out infinite;
+            box-shadow: 0 0 15px rgba(125, 211, 252, 0.3);
         }
 
         @keyframes pulse-border {
-            0%, 100% { box-shadow: 0 0 8px rgba(0, 212, 255, 0.2); }
-            50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+            0%, 100% { box-shadow: 0 0 8px rgba(125, 211, 252, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(125, 211, 252, 0.7); }
         }
 
         .team-inline-label {
@@ -137,7 +183,7 @@
 
         .team-inline-avatar {
             width: 36px; height: 36px; border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.3);
+            border: 2px solid rgba(255,255,255,0.4);
             object-fit: cover; transition: all 0.3s;
             background: #000;
         }
@@ -145,23 +191,23 @@
         .team-inline-avatar:hover {
             border-color: var(--accent-cyan);
             transform: scale(1.15);
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 15px rgba(125, 211, 252, 0.8);
         }
 
         .hero h1 {
             font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800;
             margin-bottom: 16px; letter-spacing: -1px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8), 0 0 30px rgba(125, 211, 252, 0.4);
         }
 
         .hero h1 span {
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            background: linear-gradient(135deg, var(--accent-cyan), #fff);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .hero-subtitle {
-            font-size: 1.2rem; color: #d0d5db;
+            font-size: 1.2rem; color: #e0f2fe;
             max-width: 600px; margin-bottom: 40px;
             text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
@@ -175,21 +221,22 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent-cyan), #0090cc);
-            color: #fff; box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+            background: linear-gradient(135deg, var(--accent-cyan), #38bdf8);
+            color: #0f172a; box-shadow: 0 4px 20px rgba(125, 211, 252, 0.4);
         }
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 30px rgba(0, 212, 255, 0.6);
+            box-shadow: 0 6px 30px rgba(125, 211, 252, 0.7);
         }
 
         .btn-outline {
-            background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255,255,255,0.3);
             color: #fff; backdrop-filter: blur(4px);
         }
         .btn-outline:hover {
-            border-color: var(--accent-cyan); color: var(--accent-cyan);
-            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--accent-cyan); color: #fff;
+            background: rgba(125, 211, 252, 0.15);
+            box-shadow: 0 0 15px rgba(125, 211, 252, 0.3);
         }
 
         .btn-tg {
@@ -227,37 +274,47 @@
 
         .car-svg {
             width: 450px; max-width: 95vw; height: auto;
-            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9));
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9)) brightness(0.9);
             transition: filter 0.3s;
         }
 
         .car-wrapper:hover .car-svg {
-            filter: drop-shadow(0 20px 50px rgba(0, 212, 255, 0.4));
+            filter: drop-shadow(0 20px 50px rgba(125, 211, 252, 0.5)) brightness(1);
+        }
+
+        /* Слой снега на машине */
+        .car-snow-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            mix-blend-mode: screen;
         }
 
         .click-counter {
             position: absolute; top: -10px; right: -10px;
             width: 36px; height: 36px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            background: linear-gradient(135deg, var(--accent-cyan), #fff);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 1rem; color: #fff;
+            font-weight: 700; font-size: 1rem; color: #0f172a;
             opacity: 0; transform: scale(0); transition: all 0.3s;
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 15px rgba(125, 211, 252, 0.8);
         }
         .click-counter.show { opacity: 1; transform: scale(1); }
 
         .car-hint {
-            margin-top: 12px; font-size: 0.85rem; color: #ccc;
+            margin-top: 12px; font-size: 0.85rem; color: #bae6fd;
             letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
         }
 
         .ip-panel {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
-            background: rgba(11, 14, 20, 0.95); border: 2px solid var(--accent-cyan);
+            background: rgba(5, 10, 20, 0.95); border: 2px solid var(--accent-cyan);
             padding: 24px 40px; border-radius: 12px; text-align: center;
             opacity: 0; pointer-events: none; transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 10; backdrop-filter: blur(10px);
-            box-shadow: 0 0 60px rgba(0, 212, 255, 0.2);
+            box-shadow: 0 0 60px rgba(125, 211, 252, 0.3);
             min-width: 300px;
         }
 
@@ -276,6 +333,7 @@
             font-family: 'Courier New', monospace; font-size: 1.6rem; 
             color: var(--accent-cyan); font-weight: 700; letter-spacing: 1px; 
             cursor: pointer; transition: color 0.3s;
+            text-shadow: 0 0 10px rgba(125, 211, 252, 0.5);
         }
         
         .ip-address:hover { color: #fff; }
@@ -287,7 +345,7 @@
 
         .smoke-particle {
             position: absolute; width: 20px; height: 20px;
-            background: radial-gradient(circle, rgba(150, 150, 150, 0.8), transparent);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.6), transparent);
             border-radius: 50%; pointer-events: none;
             animation: smokeAnim 1.5s ease-out forwards;
         }
@@ -321,16 +379,17 @@
 
         .section-label {
             display: inline-block; padding: 6px 16px; border-radius: 50px;
-            border: 1px solid var(--accent-cyan); color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan); color: #fff;
             font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
             text-transform: uppercase; margin-bottom: 16px;
-            background: rgba(0, 212, 255, 0.1);
+            background: rgba(125, 211, 252, 0.15);
             backdrop-filter: blur(4px);
+            box-shadow: 0 0 10px rgba(125, 211, 252, 0.2);
         }
 
         .section-title {
             font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700;
-            margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.8), 0 0 20px rgba(125, 211, 252, 0.3);
         }
 
         .section-desc {
@@ -353,21 +412,22 @@
 
         .server-card::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+            background: linear-gradient(90deg, var(--accent-cyan), #fff);
         }
 
         .server-card:hover {
             background: var(--bg-card-hover);
-            border-color: rgba(0, 212, 255, 0.4);
+            border-color: rgba(125, 211, 252, 0.5);
             transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 40px rgba(125, 211, 252, 0.2);
         }
 
         .server-tag {
             display: inline-block; padding: 5px 14px; border-radius: 50px;
-            border: 1px solid var(--accent-cyan); color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan); color: #fff;
             font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
             text-transform: uppercase; margin-bottom: 16px;
+            background: rgba(125, 211, 252, 0.1);
         }
 
         .server-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
@@ -376,7 +436,7 @@
         .server-meta {
             display: flex; align-items: center; gap: 8px;
             color: var(--text-secondary); font-size: 0.9rem;
-            padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
         }
 
         .server-link {
@@ -384,7 +444,7 @@
             color: var(--accent-cyan); font-weight: 600; font-size: 0.9rem;
             margin-top: 16px; transition: gap 0.3s;
         }
-        .server-link:hover { gap: 12px; }
+        .server-link:hover { gap: 12px; text-shadow: 0 0 10px rgba(125, 211, 252, 0.5); }
 
         /* КОМАНДА */
         .team-grid {
@@ -402,9 +462,9 @@
 
         .team-card-link:hover .team-card {
             background: var(--bg-card-hover);
-            border-color: rgba(0, 212, 255, 0.4);
+            border-color: rgba(125, 211, 252, 0.5);
             transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.15);
+            box-shadow: 0 12px 40px rgba(125, 211, 252, 0.2);
         }
 
         .team-avatar-large {
@@ -412,17 +472,17 @@
             object-fit: cover;
             border: 3px solid transparent;
             background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-                        linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)) border-box;
+                        linear-gradient(135deg, var(--accent-cyan), #fff) border-box;
             transition: all 0.3s;
         }
 
         .team-card-link:hover .team-avatar-large {
             border-color: var(--accent-cyan);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            box-shadow: 0 0 20px rgba(125, 211, 252, 0.6);
         }
 
         .team-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
-        .team-role { color: var(--accent-magenta); font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+        .team-role { color: var(--accent-cyan); font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; text-shadow: 0 0 10px rgba(125, 211, 252, 0.4); }
         .team-discord { color: var(--text-secondary); font-size: 0.85rem; font-family: 'Courier New', monospace; }
 
         /* DISCORD & FORUM HERO */
@@ -438,7 +498,7 @@
         
         .forum-hero h1, .discord-hero h1 { 
             font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 16px; 
-            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8), 0 0 30px rgba(125, 211, 252, 0.4);
         }
         
         .forum-hero p, .discord-hero p { 
@@ -463,16 +523,18 @@
 
         .forum-feature-icon {
             width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 16px;
-            background: rgba(0, 212, 255, 0.1);
+            background: rgba(125, 211, 252, 0.15);
             display: flex; align-items: center; justify-content: center;
             font-size: 1.3rem;
+            box-shadow: 0 0 15px rgba(125, 211, 252, 0.2);
         }
 
         .discord-stat-number {
             font-size: 2rem; font-weight: 800;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            background: linear-gradient(135deg, var(--accent-cyan), #fff);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text;
+            text-shadow: 0 0 20px rgba(125, 211, 252, 0.5);
         }
 
         .discord-stat-label { color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px; }
@@ -481,23 +543,23 @@
         footer {
             border-top: 1px solid var(--border-color);
             padding: 40px 24px; text-align: center;
-            background: rgba(11, 14, 20, 0.9);
+            background: rgba(5, 10, 20, 0.95);
             backdrop-filter: blur(10px);
         }
 
         .footer-inner { max-width: 1200px; margin: 0 auto; }
         .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
         .footer-links a { color: var(--text-secondary); font-size: 0.9rem; transition: color 0.3s; }
-        .footer-links a:hover { color: var(--accent-cyan); }
+        .footer-links a:hover { color: #fff; text-shadow: 0 0 10px rgba(125, 211, 252, 0.8); }
         .footer-copy { color: var(--text-secondary); font-size: 0.85rem; }
-        .footer-made { color: var(--accent-magenta); font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
+        .footer-made { color: var(--accent-cyan); font-weight: 600; font-size: 0.85rem; margin-top: 8px; text-shadow: 0 0 10px rgba(125, 211, 252, 0.4); }
 
         /* АДАПТИВНОСТЬ */
         @media (max-width: 768px) {
             .menu-toggle { display: block; }
             nav {
                 display: none; position: absolute; top: 100%; left: 0; right: 0;
-                background: rgba(11, 14, 20, 0.98); flex-direction: column;
+                background: rgba(5, 10, 20, 0.98); flex-direction: column;
                 padding: 16px 24px; border-bottom: 1px solid var(--border-color);
             }
             nav.open { display: flex; }
@@ -507,15 +569,46 @@
             .hero-top-row { gap: 16px; }
             .team-inline-label { display: none; }
             .ip-address { font-size: 1.2rem; }
+            .logo-container::after { font-size: 1.4rem; top: -20px; right: -10px; }
         }
     </style>
 </head>
 <body>
 
+<!-- ЭФФЕКТ СНЕГА -->
+<div class="snowflakes" id="snowContainer"></div>
+
+<script>
+    // Генерация снежинок
+    const snowContainer = document.getElementById('snowContainer');
+    const snowflakeCount = 100;
+
+    for (let i = 0; i < snowflakeCount; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        
+        const size = Math.random() * 4 + 2;
+        const left = Math.random() * 100;
+        const duration = Math.random() * 10 + 5;
+        const delay = Math.random() * 5;
+        
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+        flake.style.opacity = Math.random() * 0.5 + 0.3;
+        
+        snowContainer.appendChild(flake);
+    }
+</script>
+
 <!-- ШАПКА -->
 <header>
     <div class="header-inner">
-        <a href="#" class="logo" onclick="showPage('home')">PROVINCE RP</a>
+        <div class="logo-container">
+            <a href="#" class="logo" onclick="showPage('home')">PROVINCE RP</a>
+        </div>
         <button class="menu-toggle" onclick="toggleMenu()" aria-label="Меню">&#9776;</button>
         <nav id="mainNav">
             <a href="#" class="active" data-page="home" onclick="showPage('home')">Главная</a>
@@ -523,7 +616,7 @@
             <a href="#" data-page="forum" onclick="showPage('forum')">Форум</a>
             <a href="#" data-page="discord" onclick="showPage('discord')">Discord</a>
             <a href="https://t.me/province_rp" target="_blank">Telegram</a>
-            <a href="https://vk.ru/province_rp_gm" target="_blank">VK</a>
+            <a href="https://vk.ru/province_mrp" target="_blank">VK</a>
             <a href="#" data-page="team" onclick="showPage('team')">Команда</a>
         </nav>
     </div>
@@ -550,7 +643,7 @@
             <a href="http://provincerp.xsph.ru/" target="_blank" class="btn btn-primary">Перейти на форум</a>
             <a href="https://discord.gg/8FvrPYCCBu" target="_blank" class="btn btn-outline">Наш Discord</a>
             <a href="https://t.me/province_rp" target="_blank" class="btn btn-tg">Telegram</a>
-            <a href="https://vk.ru/province_rp_gm" target="_blank" class="btn btn-vk">ВКонтакте</a>
+            <a href="https://vk.ru/province_mrp" target="_blank" class="btn btn-vk">ВКонтакте</a>
         </div>
 
         <div class="car-section">
@@ -559,10 +652,10 @@
                     <ellipse cx="300" cy="245" rx="220" ry="15" fill="rgba(0,0,0,0.7)" filter="blur(8px)"/>
                     <path d="M 80 180 L 80 150 Q 80 135 95 125 L 160 100 L 190 80 L 410 80 L 440 100 L 505 125 Q 520 135 520 150 L 520 180 Z" fill="#2a2a2a" stroke="#111" stroke-width="2"/>
                     <path d="M 160 100 L 185 65 Q 190 55 205 55 L 395 55 Q 410 55 415 65 L 440 100" fill="#333" stroke="#111" stroke-width="2"/>
-                    <path d="M 185 95 L 205 65 L 260 65 L 260 95 Z" fill="rgba(40, 70, 100, 0.8)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="1"/>
-                    <path d="M 270 65 L 390 65 L 410 95 L 270 95 Z" fill="rgba(40, 70, 100, 0.8)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="1"/>
-                    <rect x="210" y="70" width="50" height="20" rx="2" fill="rgba(30, 50, 80, 0.7)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5"/>
-                    <rect x="275" y="70" width="105" height="20" rx="2" fill="rgba(30, 50, 80, 0.7)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5"/>
+                    <path d="M 185 95 L 205 65 L 260 65 L 260 95 Z" fill="rgba(40, 70, 100, 0.8)" stroke="rgba(125, 211, 252, 0.4)" stroke-width="1"/>
+                    <path d="M 270 65 L 390 65 L 410 95 L 270 95 Z" fill="rgba(40, 70, 100, 0.8)" stroke="rgba(125, 211, 252, 0.4)" stroke-width="1"/>
+                    <rect x="210" y="70" width="50" height="20" rx="2" fill="rgba(30, 50, 80, 0.7)" stroke="rgba(125, 211, 252, 0.3)" stroke-width="0.5"/>
+                    <rect x="275" y="70" width="105" height="20" rx="2" fill="rgba(30, 50, 80, 0.7)" stroke="rgba(125, 211, 252, 0.3)" stroke-width="0.5"/>
                     <line x1="95" y1="155" x2="505" y2="155" stroke="#aaa" stroke-width="2"/>
                     <line x1="95" y1="157" x2="505" y2="157" stroke="#666" stroke-width="1"/>
                     <rect x="515" y="160" width="15" height="30" rx="4" fill="#ccc" stroke="#888" stroke-width="1"/>
@@ -605,8 +698,18 @@
                         <line x1="139" y1="194" x2="161" y2="216" stroke="#bbb" stroke-width="2"/>
                         <line x1="139" y1="216" x2="161" y2="194" stroke="#bbb" stroke-width="2"/>
                     </g>
-                    <ellipse cx="300" cy="235" rx="200" ry="8" fill="rgba(0, 212, 255, 0.15)" filter="blur(6px)"><animate attributeName="opacity" values="0.15;0.3;0.15" dur="2.5s" repeatCount="indefinite"/></ellipse>
+                    <ellipse cx="300" cy="235" rx="200" ry="8" fill="rgba(125, 211, 252, 0.2)" filter="blur(6px)"><animate attributeName="opacity" values="0.2;0.4;0.2" dur="2.5s" repeatCount="indefinite"/></ellipse>
                 </svg>
+                
+                <!-- Слой снега на машине -->
+                <svg class="car-snow-layer" id="carSnowLayer" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 160 100 L 185 65 Q 190 55 205 55 L 395 55 Q 410 55 415 65 L 440 100" fill="white" opacity="0.9"/>
+                    <path d="M 80 150 Q 80 135 95 125 L 160 100 L 190 80 L 410 80 L 440 100 L 505 125 Q 520 135 520 150" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+                    <ellipse cx="300" cy="70" rx="120" ry="15" fill="white" opacity="0.8"/>
+                    <ellipse cx="200" cy="90" rx="40" ry="8" fill="white" opacity="0.6"/>
+                    <ellipse cx="400" cy="90" rx="40" ry="8" fill="white" opacity="0.6"/>
+                </svg>
+                
                 <div class="click-counter" id="clickCounter">0</div>
             </div>
 
@@ -615,7 +718,7 @@
                 <div class="ip-address" id="serverIp" onclick="copyIp()">212.41.29.129:28506</div>
                 <div class="copy-hint" id="copyHint">Нажми, чтобы скопировать</div>
             </div>
-            <div class="car-hint" id="carHint">Нажми 5 раз, чтобы завести и уехать</div>
+            <div class="car-hint" id="carHint">Нажми 8 раз, чтобы стряхнуть снег и завести машину</div>
         </div>
     </section>
 </div>
@@ -697,7 +800,7 @@
             <a href="http://provincerp.xsph.ru/" target="_blank">Форум</a>
             <a href="https://discord.gg/8FvrPYCCBu" target="_blank">Discord</a>
             <a href="https://t.me/province_rp" target="_blank">Telegram</a>
-            <a href="https://vk.ru/province_mrp" target="_blank">VK</a>
+            <a href="https://vk.ru/province_rp_gm" target="_blank">VK</a>
             <a href="#" onclick="showPage('team')">Команда</a>
         </div>
         <div class="footer-copy">&copy; 2027 Province RP. Все права защищены.</div>
@@ -728,6 +831,7 @@
     const carHint = document.getElementById('carHint');
     const copyHint = document.getElementById('copyHint');
     const serverIpText = document.getElementById('serverIp');
+    const carSnowLayer = document.getElementById('carSnowLayer');
 
     function handleCarClick() {
         if (isDriving) return;
@@ -735,19 +839,41 @@
         clickCounter.textContent = clickCount;
         clickCounter.classList.add('show');
         updateHint(clickCount);
+        updateSnow();
 
+        // Стадии прогрева (8 кликов)
         if (clickCount === 1) carWrapper.style.animation = 'engineIdle 0.5s infinite';
-        if (clickCount === 2) { createSmoke(1); carWrapper.style.animation = 'engineIdle 0.4s infinite'; }
-        if (clickCount === 3) { createSmoke(2); carWrapper.style.animation = 'engineIdle 0.3s infinite'; }
-        if (clickCount === 4) { createSmoke(4); carWrapper.style.animation = 'engineRevving 0.15s infinite'; }
-        if (clickCount >= 5) driveAway();
+        if (clickCount === 2) { createSmoke(1); carWrapper.style.animation = 'engineIdle 0.45s infinite'; }
+        if (clickCount === 3) { createSmoke(2); carWrapper.style.animation = 'engineIdle 0.4s infinite'; }
+        if (clickCount === 4) { createSmoke(3); carWrapper.style.animation = 'engineIdle 0.35s infinite'; }
+        if (clickCount === 5) { createSmoke(4); carWrapper.style.animation = 'engineRevving 0.2s infinite'; }
+        if (clickCount === 6) { createSmoke(5); carWrapper.style.animation = 'engineRevving 0.15s infinite'; }
+        if (clickCount === 7) { createSmoke(6); carWrapper.style.animation = 'engineRevving 0.1s infinite'; }
+        
+        // 8-й клик - старт!
+        if (clickCount >= 8) driveAway();
 
-        setTimeout(() => { if (clickCount < 5) clickCounter.classList.remove('show'); }, 1500);
+        setTimeout(() => { if (clickCount < 8) clickCounter.classList.remove('show'); }, 1500);
     }
 
     function updateHint(count) {
-        const hints = ["Нажми ещё раз...", "Двигатель прогрет...", "Обороты растут...", "Газ в пол!", "ПОЕХАЛИ!"];
-        if (count <= 5) carHint.innerText = hints[count - 1] || "Уехала...";
+        const hints = [
+            "Нажми ещё раз...",
+            "Двигатель мёрзнет...",
+            "Стряхни снег...",
+            "Прогревается...",
+            "Почти завелась...",
+            "Обороты растут!",
+            "Газ в пол!",
+            "ПОЕХАЛИ!"
+        ];
+        if (count <= 8) carHint.innerText = hints[count - 1] || "Уехала...";
+    }
+
+    function updateSnow() {
+        // Увеличиваем непрозрачность слоя снега с каждым кликом
+        const snowOpacity = Math.min(clickCount / 8, 1);
+        carSnowLayer.style.opacity = snowOpacity;
     }
 
     function createSmoke(amount) {
@@ -757,8 +883,8 @@
                 smoke.className = 'smoke-particle';
                 smoke.style.left = '10px'; 
                 smoke.style.bottom = '150px';
-                const opacity = 0.4 + (clickCount * 0.1);
-                smoke.style.background = `radial-gradient(circle, rgba(100,100,100,${opacity}), transparent)`;
+                const opacity = 0.4 + (clickCount * 0.05);
+                smoke.style.background = `radial-gradient(circle, rgba(255,255,255,${opacity}), transparent)`;
                 carWrapper.appendChild(smoke);
                 setTimeout(() => smoke.remove(), 1500);
             }, i * 100);
@@ -768,6 +894,11 @@
     function driveAway() {
         isDriving = true;
         carWrapper.style.animation = 'none';
+        
+        // Стряхиваем снег перед отъездом
+        carSnowLayer.style.transition = 'opacity 0.3s ease';
+        carSnowLayer.style.opacity = '0';
+        
         setTimeout(() => {
             carWrapper.style.transition = 'none';
             carWrapper.style.animation = 'driveAway 1.5s cubic-bezier(0.5, 0, 0.2, 1) forwards';
@@ -784,7 +915,7 @@
         navigator.clipboard.writeText(serverIpText.innerText).then(() => {
             const originalText = copyHint.innerText;
             copyHint.innerText = "Скопировано в буфер!";
-            copyHint.style.color = "#00d4ff";
+            copyHint.style.color = "#7dd3fc";
             setTimeout(() => { copyHint.innerText = originalText; copyHint.style.color = ""; }, 2000);
         });
     }
