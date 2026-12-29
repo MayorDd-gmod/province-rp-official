@@ -23,6 +23,8 @@
             --text-primary: #e8ecf1;
             --text-secondary: #a0aab5;
             --border-color: rgba(0, 212, 255, 0.2);
+            --tg-color: #2AABEE;
+            --vk-color: #0077FF;
         }
 
         body {
@@ -188,6 +190,26 @@
         .btn-outline:hover {
             border-color: var(--accent-cyan); color: var(--accent-cyan);
             background: rgba(0, 212, 255, 0.1);
+        }
+
+        .btn-tg {
+            background: var(--tg-color);
+            color: #fff; box-shadow: 0 4px 20px rgba(42, 171, 238, 0.3);
+        }
+        .btn-tg:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(42, 171, 238, 0.6);
+            background: #229ED9;
+        }
+
+        .btn-vk {
+            background: var(--vk-color);
+            color: #fff; box-shadow: 0 4px 20px rgba(0, 119, 255, 0.3);
+        }
+        .btn-vk:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 119, 255, 0.6);
+            background: #0066DD;
         }
 
         /* МАШИНА И IP */
@@ -429,7 +451,6 @@
             margin: 40px auto 0; flex-wrap: wrap; max-width: 900px;
         }
 
-        /* ОТСТУП ДЛЯ КНОПКИ В DISCORD */
         .discord-hero .btn { margin-top: 30px; }
 
         .forum-feature, .discord-stat { text-align: center; }
@@ -501,6 +522,8 @@
             <a href="#" data-page="servers" onclick="showPage('servers')">Серверы</a>
             <a href="#" data-page="forum" onclick="showPage('forum')">Форум</a>
             <a href="#" data-page="discord" onclick="showPage('discord')">Discord</a>
+            <a href="https://t.me/province_rp" target="_blank">Telegram</a>
+            <a href="https://vk.ru/province_rp_gm" target="_blank">VK</a>
             <a href="#" data-page="team" onclick="showPage('team')">Команда</a>
         </nav>
     </div>
@@ -526,6 +549,8 @@
         <div class="hero-buttons">
             <a href="http://provincerp.xsph.ru/" target="_blank" class="btn btn-primary">Перейти на форум</a>
             <a href="https://discord.gg/8FvrPYCCBu" target="_blank" class="btn btn-outline">Наш Discord</a>
+            <a href="https://t.me/province_rp" target="_blank" class="btn btn-tg">Telegram</a>
+            <a href="https://vk.ru/province_rp_gm" target="_blank" class="btn btn-vk">ВКонтакте</a>
         </div>
 
         <div class="car-section">
@@ -671,6 +696,8 @@
             <a href="#" onclick="showPage('servers')">Серверы</a>
             <a href="http://provincerp.xsph.ru/" target="_blank">Форум</a>
             <a href="https://discord.gg/8FvrPYCCBu" target="_blank">Discord</a>
+            <a href="https://t.me/province_rp" target="_blank">Telegram</a>
+            <a href="https://vk.ru/province_mrp" target="_blank">VK</a>
             <a href="#" onclick="showPage('team')">Команда</a>
         </div>
         <div class="footer-copy">&copy; 2027 Province RP. Все права защищены.</div>
