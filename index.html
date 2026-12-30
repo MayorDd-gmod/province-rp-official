@@ -763,36 +763,7 @@ footer {
         <p class="sec-desc">Люди, которые делают Province RP возможным.</p>
     </div>
 
-    <div class="team-grid">
-        <a href="https://discord.com/users/784334875192852540" target="_blank" rel="noopener" class="team-card reveal">
-            <img src="https://s.fotora.ru/18a4b3d962529a92.png" alt="FLY" class="team-avatar" loading="lazy" width="96" height="96">
-            <h3>FLY</h3>
-            <div class="team-role">Руководитель</div>
-            <div class="team-discord">Discord: flyg1</div>
-        </a>
-        <a href="https://discord.com/users/70549555395323501532" target="_blank" rel="noopener" class="team-card reveal">
-            <img src="https://s.fotora.ru/a96530569a910e48.webp" alt="Markell" class="team-avatar" loading="lazy" width="96" height="96">
-            <h3>Markell</h3>
-            <div class="team-role">Руководитель</div>
-            <div class="team-discord">Discord: jokka6346</div>
-        </a>
-        <a href="https://discord.com/users/1141549579196710992" target="_blank" rel="noopener" class="team-card reveal">
-            <img src="https://s.fotora.ru/7a3b1c393f772ac9.png" alt="-_ZEIROKS_-" class="team-avatar" loading="lazy" width="96" height="96">
-            <h3>-_ZEIROKS_-</h3>
-            <div class="team-role">Руководитель</div>
-            <div class="team-discord">Discord: .zeiroks.</div>
-        </a>
-        <a href="https://discord.com/users/453523609181356032" target="_blank" rel="noopener" class="team-card reveal">
-            <img src="https://s.fotora.ru/320196ad0f917bfe.png" alt="kido" class="team-avatar" loading="lazy" width="96" height="96">
-            <h3>kido</h3>
-            <div class="team-role">Технический разработчик</div>
-            <div class="team-discord">Discord: es1box</div>
-        </a>
-        <a href="https://discord.com/users/1284408939349409803" target="_blank" rel="noopener" class="team-card reveal">
-            <img src="https://s.fotora.ru/46bdb8e47ceb80ee.png" alt="Dunya" class="team-avatar" loading="lazy" width="96" height="96">
-            <h3>Dunya</h3>
-            <div class="team-role">Технический разработчик</div>
-            <div class="team-discord">Discord: steamgmod</div>
+    <div class="team-grid" id="teamGrid"></div>
         </a>
     </div>
 </section>
@@ -886,6 +857,29 @@ const navObserver = new IntersectionObserver(entries => {
     });
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(s => navObserver.observe(s));
+
+/* ═══════════════ КОМАНДА ПРОЕКТА ═══════════════
+   Чтобы добавить человека — скопируй одну строку ниже,
+   поменяй данные (ник, роль, discord-тэг, ссылку и аватарку)
+   и поставь запятую в конце. Больше ничего менять не надо. */
+const TEAM = [
+    { name: 'FLY',         role: 'Руководитель',           discord: 'flyg1',    link: 'https://discord.com/users/784334875192852540',  avatar: 'https://s.fotora.ru/18a4b3d962529a92.png' },
+    { name: 'Markell',     role: 'Руководитель',           discord: 'jokka6346', link: 'https://discord.com/users/70549555395323501532', avatar: 'https://s.fotora.ru/a96530569a910e48.webp' },
+    { name: '-_ZEIROKS_-', role: 'Руководитель',           discord: '.zeiroks.', link: 'https://discord.com/users/1141549579196710992', avatar: 'https://s.fotora.ru/7a3b1c393f772ac9.png' },
+    { name: 'kido',        role: 'Технический разработчик', discord: 'es1box',    link: 'https://discord.com/users/453523609181356032',  avatar: 'https://s.fotora.ru/320196ad0f917bfe.png' },
+    { name: 'Dunya',       role: 'Технический разработчик', discord: 'steamgmod', link: 'https://discord.com/users/1284408939349409803', avatar: 'https://s.fotora.ru/46bdb8e47ceb80ee.png' },
+    { name: 'Kotan', role: 'Куратор', discord: 'koten105', link: 'https://discord.com/users/891971751335055420', avatar: 'https://s.fotora.ru/978ff1ac6180223a.webp' },
+    { name: '𝐵𝓇𝓊𝓃𝑜', role: 'Главный Администратор', discord: 'dxjis', link:'https://discord.com/users/885092213812506694',avatar: 'https://s.fotora.ru/ad424da0f79f3b80.png' },
+];
+
+document.getElementById('teamGrid').innerHTML = TEAM.map(m =>
+    '<a href="' + m.link + '" target="_blank" rel="noopener" class="team-card reveal">' +
+        '<img src="' + m.avatar + '" alt="' + m.name + '" class="team-avatar" loading="lazy" width="96" height="96">' +
+        '<h3>' + m.name + '</h3>' +
+        '<div class="team-role">' + m.role + '</div>' +
+        '<div class="team-discord">Discord: ' + m.discord + '</div>' +
+    '</a>'
+).join('');
 
 /* Появление секций */
 const revealObserver = new IntersectionObserver(entries => {
